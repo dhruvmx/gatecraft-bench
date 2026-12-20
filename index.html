@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>GateCraft · Logic bench</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      padding: 20px;
+      max-width: 1200px;
+      background: #10161c;
+      color: #e5edf4;
+      font: 15px system-ui;
+    }
+    header,
+    nav,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      letter-spacing: -1px;
+      margin: 0 auto 0 0;
+    }
+    button,
+    select {
+      font: inherit;
+      border: 1px solid #425466;
+      color: inherit;
+      background: #1f2a35;
+      border-radius: 7px;
+      padding: 10px;
+      cursor: pointer;
+    }
+    button:hover,
+    button:focus-visible {
+      border-color: #79ebbb;
+    }
+    nav {
+      margin: 20px 0 10px;
+    }
+    #play {
+      background: #85f5c1;
+      color: #09271e;
+      font-weight: bold;
+    }
+    #tick {
+      font: 16px monospace;
+      color: #85f5c1;
+      margin-left: auto;
+    }
+    .scroll {
+      overflow: auto;
+      border: 1px solid #354452;
+      border-radius: 12px;
+      background: #151e27;
+    }
+    #board {
+      width: 1040px;
+      height: 540px;
+      position: relative;
+      background: radial-gradient(#415362 1px, transparent 1.4px) 0 0/20px 20px;
+      margin: auto;
+    }
+    svg {
+      position: absolute;
+      inset: 0;
+    }
+    path {
+      stroke: #788eaa;
+      stroke-width: 5;
+      fill: none;
+      cursor: pointer;
+    }
+    path.high {
+      stroke: #68ffc2;
+    }
+    path:hover {
+      stroke: #ff886c;
+      stroke-width: 8;
+    }
+    .node {
+      position: absolute;
+      width: 120px;
+      height: 80px;
+      border: 1px solid #647484;
+      border-radius: 10px;
+      background: #202f3b;
+      box-shadow: 0 6px 14px #07121b80;
+    }
+    .bar {
+      height: 30px;
+      display: flex;
+      padding-left: 12px;
+      align-items: center;
+      justify-content: space-between;
+      cursor: grab;
+      touch-action: none;
+      font: 12px monospace;
+      color: #adbed0;
+      border-bottom: 1px solid #486070;
+    }
+    .bar button {
+      padding: 0 7px;
+      border: none;
+      font-size: 18px;
+    }
+    .face {
+      font: bold 16px monospace;
+      display: block;
+      text-align: center;
+      line-height: 44px;
+      width: 100%;
+      padding: 0;
+      background: none;
+      border: 0;
+    }
+    .lit {
+      color: #68ffc2;
+      text-shadow: 0 0 14px #40ffb6;
+    }
+    .pin {
+      position: absolute;
+      left: -10px;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      background: #334456;
+      padding: 0;
+      font: bold 12px monospace;
+      border: 2px solid #95a9bf;
+    }
+    .out {
+      left: 109px;
+    }
+    .high.pin {
+      background: #68ffc2;
+      color: #062b22;
+      border-color: #68ffc2;
+    }
+    .selected {
+      outline: 3px solid #ffbc63;
+    }
+    footer {
+      margin-top: 14px;
+      color: #b2c5d4;
+    }
+    #msg {
+      color: #ffce8b;
+      margin-right: auto;
+    }
+    p {
+      color: #a9bfd2;
+    }
+    #presets {
+      margin-top: 14px;
+    }
+    strong {
+      color: #68ffc2;
+    }
+  </style>
+  <header>
+    <h1>◫ GateCraft</h1>
+    <button id="play">▶ Play</button><button id="step">Step</button
+    ><select id="speed" aria-label="Tick speed">
+      <option value="1">1 Hz</option>
+      <option value="2">2 Hz</option>
+      <option value="5">5 Hz</option>
+      <option value="10">10 Hz</option>
+    </select>
+  </header>
+  <nav id="tools"><span id="tick"></span></nav>
+  <div class="scroll">
+    <div id="board">
+      <svg width="1040" height="540" aria-label="Connections"></svg>
+    </div>
+  </div>
+  <footer>
+    <span id="msg" role="status">Ready</span><strong>● 1 High</strong>● 0 Low
+  </footer>
+  <nav id="presets">
+    <button id="adder">Half adder</button><button id="latch">SR latch</button
+    ><button id="osc">Oscillator</button><button id="export">Export JSON</button
+    ><button id="load">Import JSON</button
+    ><input type="file" id="file" accept=".json" hidden /><button id="clear">
+      Clear
+    </button>
+  </nav>
+  <p>
+    Drag a numbered header to move a gate. Click a right pin, then a left pin to
+    connect. Click a wire to remove it. Toggle an input and step to propagate.
+    Each gate adds one tick of delay.
+  </p>
+  <script src="engine.js"></script>
+  <script src="bench.js"></script>
+</html>
